@@ -3,25 +3,18 @@ const contacts = require("../controllers/contact.controller");
 
 const router = express.Router();
 
-// GET /api/contacts/favorite - Get all favorite contacts
-router.get("/favorite", contacts.findAllFavorite);
+router
+  .route("/")
+  .get(contacts.findAll)
+  .post(contacts.create)
+  .delete(contacts.deleteAll);
 
-// POST /api/contacts - Create a new contact
-router.post("/", contacts.create);
+router.route("/favorite").get(contacts.findAllFavorite);
 
-// GET /api/contacts - Get all contacts (supports ?name= query)
-router.get("/", contacts.findAll);
-
-// DELETE /api/contacts - Delete all contacts
-router.delete("/", contacts.deleteAll);
-
-// GET /api/contacts/:id - Get a single contact by id
-router.get("/:id", contacts.findOne);
-
-// PUT /api/contacts/:id - Update a contact by id
-router.put("/:id", contacts.update);
-
-// DELETE /api/contacts/:id - Delete a contact by id
-router.delete("/:id", contacts.delete);
+router
+  .route("/:id")
+  .get(contacts.findOne)
+  .put(contacts.update)
+  .delete(contacts.delete);
 
 module.exports = router;
